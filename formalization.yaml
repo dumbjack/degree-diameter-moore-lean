@@ -1,0 +1,88 @@
+version: v0.4
+project:
+  name: The Moore Bound and Classic Exact Cases of the Degree–Diameter Problem
+  description: "Lean 4 formalization of the Moore bound for the degree-diameter problem together with its three classic exact families: diameter 1 (complete graphs), degree 2 (odd cycles), and (d, k) = (3, 2) (the Petersen graph)."
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C35
+  - 05C12
+sources:
+- title: 'Moore graphs and beyond: A survey of the degree/diameter problem'
+  authors:
+  - Mirka Miller
+  - Jozef Širáň
+  location: Electronic Journal of Combinatorics, Dynamic Survey DS14 (2013)
+  type: paper
+  relationship: formalizes
+  note: 'Formalizes DegreeDiameterProblem.degreeDiameterMax_le_moore (BFS Moore bound),
+    DegreeDiameterProblem.degreeDiameterMax_one (K_{d+1}),
+    DegreeDiameterProblem.degreeDiameterMax_two (C_{2k+1}), and
+    DegreeDiameterProblem.degreeDiameterMax_three_two (Petersen graph).'
+- title: google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/DegreeDiameterProblem.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/b42a5b46ac502db3ae1d58bfa2e1fb0558ec12f1/FormalConjectures/Wikipedia/DegreeDiameterProblem.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): DegreeDiameterProblem.degreeDiameterMax_le_moore,
+    DegreeDiameterProblem.degreeDiameterMax_one, DegreeDiameterProblem.degreeDiameterMax_two,
+    DegreeDiameterProblem.degreeDiameterMax_three_two.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/b42a5b46ac502db3ae1d58bfa2e1fb0558ec12f1/FormalConjectures/Wikipedia/DegreeDiameterProblem.lean
+  relationship: adapts
+  note: Adapted all four solved degree-diameter theorems from upstream commit
+    b42a5b46ac502db3ae1d58bfa2e1fb0558ec12f1.
+status:
+  scope: Lean 4 formalization of the four classic known results from DegreeDiameterProblem
+    in google-deepmind/formal-conjectures (0 sorry in Solution.lean; Challenge.lean
+    intentionally retains sorry placeholders for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: DegreeDiameterProblem
+  statements:
+  - name: degreeDiameterMax_le_moore
+    status: exact
+    note: Exact match verified against FormalConjectures/Wikipedia/DegreeDiameterProblem.lean
+      at commit b42a5b46ac502db3ae1d58bfa2e1fb0558ec12f1.
+  - name: degreeDiameterMax_one
+    status: exact
+    note: Exact match verified against FormalConjectures/Wikipedia/DegreeDiameterProblem.lean
+      at commit b42a5b46ac502db3ae1d58bfa2e1fb0558ec12f1.
+  - name: degreeDiameterMax_two
+    status: exact
+    note: Exact match verified against FormalConjectures/Wikipedia/DegreeDiameterProblem.lean
+      at commit b42a5b46ac502db3ae1d58bfa2e1fb0558ec12f1.
+  - name: degreeDiameterMax_three_two
+    status: exact
+    note: Exact match verified against FormalConjectures/Wikipedia/DegreeDiameterProblem.lean
+      at commit b42a5b46ac502db3ae1d58bfa2e1fb0558ec12f1.

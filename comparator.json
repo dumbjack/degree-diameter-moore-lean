@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DegreeDiameterProblem.degreeDiameterMax_le_moore",
+    "DegreeDiameterProblem.degreeDiameterMax_one",
+    "DegreeDiameterProblem.degreeDiameterMax_two",
+    "DegreeDiameterProblem.degreeDiameterMax_three_two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
